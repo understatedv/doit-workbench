@@ -1,0 +1,82 @@
+{
+  "id": "workbench-example-v1",
+  "name": "计算项目进度",
+  "node": "本地工作站",
+  "gpu": "GPU",
+  "live": false,
+  "offset": 480,
+  "poll": 1000,
+  "target": 5,
+  "labels": {
+    "pipeline": "结果校验"
+  },
+  "steps": {
+    "pipeline": [
+      {
+        "k": "parse",
+        "device": "CPU",
+        "deps": []
+      },
+      {
+        "k": "clean",
+        "device": "CPU",
+        "deps": ["parse"]
+      },
+      {
+        "k": "summarize",
+        "device": "CPU",
+        "deps": ["clean"]
+      },
+      {
+        "k": "outline",
+        "device": "CPU",
+        "deps": ["parse"]
+      },
+      {
+        "k": "report",
+        "device": "CPU",
+        "deps": ["summarize", "outline"]
+      }
+    ]
+  },
+  "text": {
+    "parse": "读取输入",
+    "clean": "规范化数值",
+    "summarize": "计算统计量",
+    "outline": "整理字段清单",
+    "report": "合并报告"
+  },
+  "purpose": "检查输入和计算结果，两个分支都完成后才能合并报告。",
+  "example": true,
+  "budget": {
+    "id": "W1",
+    "units": {
+      "parse": 20,
+      "clean": 370,
+      "outline": 600,
+      "summarize": 4800,
+      "report": 300
+    }
+  },
+  "scope": "项目",
+  "batch": "pipeline",
+  "parts": [
+    {
+      "name": "准备输入",
+      "keys": ["parse", "clean"]
+    },
+    {
+      "name": "计算与整理",
+      "keys": ["outline", "summarize"]
+    },
+    {
+      "name": "汇总报告",
+      "keys": ["report"]
+    }
+  ],
+  "capacity": {
+    "CPU": 1,
+    "GPU": 1
+  },
+  "coreNote": "占用率按逻辑处理器展示，传感器未上报的读数留空。"
+}

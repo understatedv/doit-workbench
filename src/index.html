@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' file:; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>计算工作台</title>
+<style>/*@STYLE@*/</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231553f5'/%3E%3Cpath d='M8 27V17h5v10zm10 0V8h5v19zm10 0V13h5v14z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">跳到项目进度</a>
+<header><div class="container top">
+<button class="identity" data-action="nav:home" aria-label="计算工作台首页"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#235af2"/><path fill="white" d="M7 25.5 16 10h6.3l-9 15.5z"/><path fill="#98e7ff" d="m15.4 25.5 8.9-15.4 3.1 5.5-5.7 9.9z"/><path fill="#fff" d="m24 25.5 4.6-7.8 4.3 7.8z"/></svg><span>计算工作台</span></button>
+<nav aria-label="主导航" id="nav"></nav>
+<div class="tools"><button id="health" data-action="open:status"></button></div>
+</div></header>
+<main class="container" id="main" tabindex="-1"><section id="notice" aria-live="polite"></section><div id="root"><div class="empty">正在读取本机记录…</div></div></main>
+<footer class="container" id="foot"></footer>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div id="dialoghead"></div><div id="dialogbody" tabindex="0"></div></dialog>
+<div role="status" id="toast"></div>
+<noscript>请用支持 JavaScript 的浏览器打开此本地工作台。</noscript>
+<script>/*@LIB@*/</script>
+<script>/*@CORE@*/</script>
+<script>
+'use strict'
+const C = /*@CONFIG@*/;
+const ICONS = /*@ICONS@*/;
+/*@APP@*/
+</script>
+<!--
+/*@LICENSE@*/
+-->
+</body>
+</html>
